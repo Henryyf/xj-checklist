@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>新疆冬季行前检查清单</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fff9cf;
+      color: #333;
+    }
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+    header {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 4px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #666;
+    }
+    .chips {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .chip {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ffe46d;
+      border: 1px solid #f2c94c;
+    }
+
+    .refs {
+      margin: 10px 0 6px;
+      padding: 8px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.8);
+      border: 1px dashed #f2c94c;
+    }
+    .refs-title {
+      font-size: 13px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .refs-row {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 4px;
+    }
+    .ref-img {
+      flex: 0 0 auto;
+      width: 150px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #f3d37c;
+      background: #fff;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #555;
+    }
+    .btn {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #f2c94c;
+      background: #fff8b0;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn:hover {
+      background: #ffe46d;
+    }
+
+    .section {
+      margin-top: 18px;
+      padding: 10px 10px 8px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .section-title {
+      font-size: 16px;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-tag {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #ffec99;
+      border: 1px solid #f2c94c;
+    }
+    .section-note {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 2px;
+      border-radius: 8px;
+    }
+    .item:hover {
+      background: #fff6bf;
+    }
+    .item input[type="checkbox"] {
+      margin-top: 3px;
+      transform: scale(1.15);
+    }
+    .item-main {
+      flex: 1;
+    }
+    .item-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .item-note {
+      font-size: 12px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .footer-tip {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #777;
+      text-align: left;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 10px 10px 28px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .ref-img {
+        width: 120px;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>新疆冬季行前检查清单</h1>
+    <div class="subtitle">给你的小棉袄：勾完一项安心一点（勾选只保存在本机，不会上传）</div>
+    <div class="chips">
+      <span class="chip">衣物</span>
+      <span class="chip">洗护</span>
+      <span class="chip">电子</span>
+      <span class="chip">药品</span>
+      <span class="chip">证件</span>
+    </div>
+  </header>
+
+  <!-- 顶部图示参考，你可以用你发我的那 5 张图 -->
+  <section class="refs">
+    <div class="refs-title">图示参考（来自小红书截图，可按需替换成自己的图）</div>
+    <div class="refs-row">
+      <img src="img/xj-1.jpg" class="ref-img" alt="衣物参考1" onerror="this.style.display='none'">
+      <img src="img/xj-2.jpg" class="ref-img" alt="衣物参考2" onerror="this.style.display='none'">
+      <img src="img/xj-3.jpg" class="ref-img" alt="鞋袜配件" onerror="this.style.display='none'">
+      <img src="img/xj-4.jpg" class="ref-img" alt="电器护肤药品" onerror="this.style.display='none'">
+      <img src="img/xj-5.jpg" class="ref-img" alt="日用品行李包" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <span id="progressText">已完成 0 / 0 项</span>
+    <button class="btn" id="resetBtn">清空所有勾选</button>
+  </div>
+
+  <!-- 一、重要证件 -->
+  <section class="section">
+    <h2 class="section-title">一、重要证件 <span class="section-tag">必带</span></h2>
+    <div class="section-note">没有证件寸步难行，出门前优先确认这一块。</div>
+
+    <div class="item">
+      <input type="checkbox" data-id="id-card">
+      <div class="item-main">
+        <div class="item-name">身份证</div>
+        <div class="item-note">住宿登记、景区检票都要用，建议随身携带。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="student-card">
+      <div class="item-main">
+        <div class="item-name">学生证 / 教师证 / 老年证</div>
+        <div class="item-note">喀纳斯、可可托海等多数景区有优惠，5A 景区常有半价，能省就省。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、洗护用品 -->
+  <section class="section">
+    <h2 class="section-title">二、洗护用品 <span class="section-tag">对抗干燥</span></h2>
+    <div class="section-note">新疆空气偏干，尤其冬季，一定要把保湿和清洁带够。</div>
+
+    <div class="item">
+      <input type="checkbox" data-id="brush-set">
+      <div class="item-main">
+        <div class="item-name">牙刷、牙膏、漱口杯</div>
+        <div class="item-note">建议自带，部分民宿洗漱用品不全，自带更卫生。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="shampoo-set">
+      <div class="item-main">
+        <div class="item-name">洗发水、护发素、沐浴露</div>
+        <div class="item-note">带小样或分装，优先选择保湿型，减少行李重量。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="towels">
+      <div class="item-main">
+        <div class="item-name">浴巾、洗脸巾</div>
+        <div class="item-note">一次性或速干材质，多城市辗转更方便。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="cream-set">
+      <div class="item-main">
+        <div class="item-name">高倍保湿面霜 / 护手霜 / 润唇膏</div>
+        <div class="item-note">昼夜温差大，防皮肤干裂、嘴唇起皮。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="sunscreen">
+      <div class="item-main">
+        <div class="item-name">防晒霜（SPF50+ PA+++）</div>
+        <div class="item-note">日照时间长，戈壁、草原、雪地反光强，防晒防晒再防晒。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="mask">
+      <div class="item-main">
+        <div class="item-name">补水面膜</div>
+        <div class="item-note">建议每天一片，缓解冬季干燥带来的紧绷感。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="basic-skin">
+      <div class="item-main">
+        <div class="item-name">基础护肤（水、乳、精华等）</div>
+        <div class="item-note">尽量分装，选滋润型，避免气压导致泄露。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、衣物 -->
+  <section class="section">
+    <h2 class="section-title">三、衣物 <span class="section-tag">分层保暖</span></h2>
+    <div class="section-note">新疆冬季推荐“三层穿衣法”：防风层 + 保暖层 + 打底层。</div>
+
+    <div class="item">
+      <input type="checkbox" data-id="outer-coat">
+      <div class="item-main">
+        <div class="item-name">防风防寒外套 / 长款加厚羽绒服</div>
+        <div class="item-note">北疆阿勒泰等地需要抗 -20℃ 以下低温，尽量选帽子+防风设计。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="thermal-set">
+      <div class="item-main">
+        <div class="item-name">保暖内衣裤</div>
+        <div class="item-note">秋冬带羊毛/德绒发热材质，北疆冬季可选加绒款。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="pants">
+      <div class="item-main">
+        <div class="item-name">舒适长裤 / 加绒裤</div>
+        <div class="item-note">至少带 1–2 条加绒裤，方便换洗。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="shoes">
+      <div class="item-main">
+        <div class="item-name">徒步鞋 / 运动鞋 / 防滑雪地靴</div>
+        <div class="item-note">冬季优先选择加绒、防滑、防水的鞋子。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="hat-scarf">
+      <div class="item-main">
+        <div class="item-name">帽子 / 墨镜 / 围巾</div>
+        <div class="item-note">帽子注意护耳，墨镜防紫外线和雪地反光，围巾保护脖子和胸口。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四、电子产品 -->
+  <section class="section">
+    <h2 class="section-title">四、电子产品 <span class="section-tag">记录旅程</span></h2>
+    <div class="section-note">注意电池在低温环境续航会明显下降，关键设备要多备电。</div>
+
+    <div class="item">
+      <input type="checkbox" data-id="phone">
+      <div class="item-main">
+        <div class="item-name">手机</div>
+        <div class="item-note">提前下载离线地图；北疆冬季可给手机贴暖宝宝防低温关机。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="camera">
+      <div class="item-main">
+        <div class="item-name">相机 / 拍立得</div>
+        <div class="item-note">电池贴身放，低温续航会减少，注意多备一两块。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="powerbank">
+      <div class="item-main">
+        <div class="item-name">充电宝</div>
+        <div class="item-note">建议 20000mAh 及以上，确认容量符合登机要求。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="charger-cable">
+      <div class="item-main">
+        <div class="item-name">充电器、数据线</div>
+        <div class="item-note">至少带 2 套防丢失，可以带一个小插排，部分民宿插座不够用。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五、药品与其他 -->
+  <section class="section">
+    <h2 class="section-title">五、药品与其他 <span class="section-tag">以防万一</span></h2>
+    <div class="section-note">药品用不上最好，用得上时就是救命稻草。</div>
+
+    <div class="item">
+      <input type="checkbox" data-id="cold-medicine">
+      <div class="item-main">
+        <div class="item-name">感冒药、退烧药</div>
+        <div class="item-note">如连花清瘟、布洛芬等，昼夜温差大容易着凉，秋冬尤需。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="stomach-medicine">
+      <div class="item-main">
+        <div class="item-name">肠胃药</div>
+        <div class="item-note">如蒙脱石散，当地饮食以牛羊肉、辛辣为主，肠胃敏感的更要带。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="carsick">
+      <div class="item-main">
+        <div class="item-name">晕车药</div>
+        <div class="item-note">独库公路、伊昭公路等盘山路较多，车程长，容易晕车的必备。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="thermos">
+      <div class="item-main">
+        <div class="item-name">保温杯 / 便携水壶</div>
+        <div class="item-note">冬天路上来一口热水，真的会很幸福。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="cash">
+      <div class="item-main">
+        <div class="item-name">少量现金</div>
+        <div class="item-note">部分偏远小店不支持移动支付，准备 1000–2000 元即可。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <input type="checkbox" data-id="trash-bag">
+      <div class="item-main">
+        <div class="item-name">垃圾袋</div>
+        <div class="item-note">新疆生态保护很重视，很多地方没有垃圾桶，记得把垃圾带走。</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-tip">
+    ⭐ 小提示：提前规划好行程，尊重当地习俗，不随意拍居民；一定要注意防冻伤，尤其是耳朵、手、脚和脸。
+  </div>
+</div>
+
+<script>
+  (function () {
+    const STORAGE_KEY = 'xj-winter-checklist-v1';
+    const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+    const progressText = document.getElementById('progressText');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        checkboxes.forEach(cb => {
+          const id = cb.getAttribute('data-id');
+          if (saved[id]) cb.checked = true;
+        });
+      } catch (e) {}
+      updateProgress();
+    }
+
+    function saveState() {
+      const state = {};
+      checkboxes.forEach(cb => {
+        state[cb.getAttribute('data-id')] = cb.checked;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter(cb => cb.checked).length;
+      progressText.textContent = `已完成 ${done} / ${total} 项`;
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', saveState));
+    resetBtn.addEventListener('click', () => {
+      if (!confirm('确定要清空所有勾选吗？')) return;
+      checkboxes.forEach(cb => cb.checked = false;
+      );
+      saveState();
+    });
+
+    loadState();
+  })();
+</script>
+</body>
+</html>
